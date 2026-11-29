@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.25.0...typescript-proto-v0.26.0) (2026-11-29)
+
+
+### Features
+
+* **proto:** carry the claim ceremony and site organization ([#147](https://github.com/structured-id/sdk/issues/147)) ([5df980a](https://github.com/structured-id/sdk/commit/5df980a473eaff8ce1bdec5db36615c410dbb658)), closes [#146](https://github.com/structured-id/sdk/issues/146)
+
 ## [0.25.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.24.0...typescript-proto-v0.25.0) (2026-11-28)
 
 
