@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.26.0...typescript-proto-v0.27.0) (2026-12-01)
+
+
+### Features
+
+* **proto:** carry the client role's claim mappings ([#150](https://github.com/structured-id/sdk/issues/150)) ([03140fc](https://github.com/structured-id/sdk/commit/03140fc6371801700c6c46fbfca582fc6f3fb3c0)), closes [#149](https://github.com/structured-id/sdk/issues/149)
+
 ## [0.26.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.25.0...typescript-proto-v0.26.0) (2026-11-29)
 
 
