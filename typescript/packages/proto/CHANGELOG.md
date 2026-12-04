@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.28.0...typescript-proto-v0.29.0) (2026-12-04)
+
+
+### Features
+
+* **proto:** carry a client's logout endpoint ([#158](https://github.com/structured-id/sdk/issues/158)) ([9f91437](https://github.com/structured-id/sdk/commit/9f9143739a92056c1a7870d68400551403c5d5ce)), closes [#157](https://github.com/structured-id/sdk/issues/157)
+
 ## [0.28.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.27.0...typescript-proto-v0.28.0) (2026-12-04)
 
 
