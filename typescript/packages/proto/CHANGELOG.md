@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.27.0...typescript-proto-v0.28.0) (2026-12-04)
+
+
+### Features
+
+* **proto:** carry the client's logout retry budget ([#155](https://github.com/structured-id/sdk/issues/155)) ([74835d6](https://github.com/structured-id/sdk/commit/74835d6866bc4bbad5fccd033593d1fad7a405af)), closes [#154](https://github.com/structured-id/sdk/issues/154)
+
 ## [0.27.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.26.0...typescript-proto-v0.27.0) (2026-12-01)
 
 
