@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.29.0...typescript-proto-v0.30.0) (2026-12-05)
+
+
+### Features
+
+* **proto:** carry the sign-in page's step-up offer ([#161](https://github.com/structured-id/sdk/issues/161)) ([c3b8c06](https://github.com/structured-id/sdk/commit/c3b8c064871c61c101cbe2c07f6c2158e6e7828e)), closes [#160](https://github.com/structured-id/sdk/issues/160)
+
 ## [0.29.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.28.0...typescript-proto-v0.29.0) (2026-12-04)
 
 
