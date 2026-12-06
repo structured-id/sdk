@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.30.0...typescript-proto-v0.31.0) (2026-12-06)
+
+
+### Features
+
+* **proto:** carry reported site application sessions ([#164](https://github.com/structured-id/sdk/issues/164)) ([70872cf](https://github.com/structured-id/sdk/commit/70872cf7d4c076712d66b2bb667fa09bdecac10e)), closes [#163](https://github.com/structured-id/sdk/issues/163)
+
 ## [0.30.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.29.0...typescript-proto-v0.30.0) (2026-12-05)
 
 
