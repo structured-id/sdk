@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.32.0...typescript-proto-v0.33.0) (2026-12-09)
+
+
+### Features
+
+* **proto:** publish the sign-in branches contract ([#171](https://github.com/structured-id/sdk/issues/171)) ([3f008d3](https://github.com/structured-id/sdk/commit/3f008d384650ec36f73ccd5cb9977d6e579d7591)), closes [#170](https://github.com/structured-id/sdk/issues/170)
+
 ## [0.32.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.31.0...typescript-proto-v0.32.0) (2026-12-09)
 
 
