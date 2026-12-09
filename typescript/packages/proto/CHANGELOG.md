@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.31.0...typescript-proto-v0.32.0) (2026-12-09)
+
+
+### Features
+
+* **proto:** carry the installation Work creation step ([#168](https://github.com/structured-id/sdk/issues/168)) ([d2f60f5](https://github.com/structured-id/sdk/commit/d2f60f5f6afc343e0605f66f9209121c5537c9d9)), closes [#167](https://github.com/structured-id/sdk/issues/167)
+
 ## [0.31.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.30.0...typescript-proto-v0.31.0) (2026-12-06)
 
 
