@@ -3,6 +3,10 @@ clean: true
 plugins:
   - local: protoc-gen-ts
     out: src/generated
+    # One plugin run over every input: per-directory runs each emit the
+    # dependencies they import again (generate_dependencies), and the
+    # plugin drops all but one copy of every such file.
+    strategy: all
     opt:
       - client_generic
       - generate_dependencies
