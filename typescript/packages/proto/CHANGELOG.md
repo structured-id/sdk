@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.33.1...typescript-proto-v0.34.0) (2026-12-10)
+
+
+### Features
+
+* **proto:** publish the pending sign-in offer ([#180](https://github.com/structured-id/sdk/issues/180)) ([caa7add](https://github.com/structured-id/sdk/commit/caa7add5605043fef8e7ebb98e504c40fa987061)), closes [#179](https://github.com/structured-id/sdk/issues/179)
+
 ## [0.33.1](https://github.com/structured-id/sdk/compare/typescript-proto-v0.33.0...typescript-proto-v0.33.1) (2026-12-10)
 
 
