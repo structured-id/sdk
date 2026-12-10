@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.1](https://github.com/structured-id/sdk/compare/typescript-proto-v0.33.0...typescript-proto-v0.33.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **proto:** generate each TypeScript file once ([#174](https://github.com/structured-id/sdk/issues/174)) ([b0817fc](https://github.com/structured-id/sdk/commit/b0817fcbc82dea790d1c2ea5218a92bfda4cb643)), closes [#173](https://github.com/structured-id/sdk/issues/173)
+
 ## [0.33.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.32.0...typescript-proto-v0.33.0) (2026-12-09)
 
 
