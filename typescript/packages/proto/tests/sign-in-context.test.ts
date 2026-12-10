@@ -26,4 +26,15 @@ describe("sid.v1.authn.AuthService.GetSignInContext", () => {
     });
     expect(SignInContext.fromBinary(SignInContext.toBinary(context))).toEqual(context);
   });
+
+  // The page completes a sign-in pending for its continuation with the
+  // methods and CSRF value the context offers: both survive the wire.
+  it("round-trips the pending sign-in's offer", () => {
+    const context = SignInContext.create({
+      issuer: "https://sid.example.com",
+      pendingSignIn: { allowedMethods: [2], browserCsrf: "csrf-token" },
+    });
+    const read = SignInContext.fromBinary(SignInContext.toBinary(context));
+    expect(read.pendingSignIn).toEqual({ allowedMethods: [2], browserCsrf: "csrf-token" });
+  });
 });
