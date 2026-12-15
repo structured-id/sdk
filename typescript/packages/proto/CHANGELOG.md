@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.34.0...typescript-proto-v0.35.0) (2026-12-15)
+
+
+### Features
+
+* **proto:** take passkey sign-in, RS256 keys and pending registration ([#183](https://github.com/structured-id/sdk/issues/183)) ([5ad4559](https://github.com/structured-id/sdk/commit/5ad45595f6dc6caced7f2ab36cfe2d6b2b4e0713)), refs [#182](https://github.com/structured-id/sdk/issues/182)
+
 ## [0.34.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.33.1...typescript-proto-v0.34.0) (2026-12-10)
 
 
