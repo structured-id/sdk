@@ -46,6 +46,7 @@ jobs:
         working-directory: rust
         run: rustup show
       - name: Release PR
+        id: release-pr
         uses: release-plz/action@v0.5
         with:
           command: release-pr
@@ -53,6 +54,21 @@ jobs:
           config: rust/release-plz.toml
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+      # The release PR names each crate it releases with its next version:
+      # the crates are versioned independently, and release-plz's template
+      # has a version only when every released crate shares one. The title is
+      # set from the PR's entries in the action's output, in their order.
+      - name: Name the release PR by its crates and versions
+        if: steps.release-pr.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR: ${{ steps.release-pr.outputs.pr }}
+        run: |
+          number=$(jq -r '.number' <<<"$PR")
+          crates=$(jq -r '[.releases[] | "\(.package_name) v\(.version)"] | join(", ")' <<<"$PR")
+          if [ -n "$crates" ]; then
+            gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "chore(rust): release $crates"
+          fi
       - name: Release
         uses: release-plz/action@v0.5
         with:
