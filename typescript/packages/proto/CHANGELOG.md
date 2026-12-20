@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.36.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.35.0...typescript-proto-v0.36.0) (2026-12-20)
+
+
+### Features
+
+* **proto:** take the field inclusion and email confirmation ([#193](https://github.com/structured-id/sdk/issues/193)) ([6eabb3e](https://github.com/structured-id/sdk/commit/6eabb3e1dc3e10f4852941f1447138cb55f3058e)), refs [#192](https://github.com/structured-id/sdk/issues/192)
+* **proto:** take the OIDC claims request and ID token algorithm agreement ([#188](https://github.com/structured-id/sdk/issues/188)) ([9d9dccc](https://github.com/structured-id/sdk/commit/9d9dccc84b1792b20a468747123f2ee881081631)), refs [#187](https://github.com/structured-id/sdk/issues/187)
+
 ## [0.35.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.34.0...typescript-proto-v0.35.0) (2026-12-15)
 
 
