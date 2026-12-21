@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.36.0...typescript-proto-v0.37.0) (2026-12-21)
+
+
+### Features
+
+* **proto:** take the verified value review and entry registration ([#195](https://github.com/structured-id/sdk/issues/195)) ([64d287e](https://github.com/structured-id/sdk/commit/64d287e72c06a4b57bbd1953702951c11a669446)), refs [#194](https://github.com/structured-id/sdk/issues/194)
+
 ## [0.36.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.35.0...typescript-proto-v0.36.0) (2026-12-20)
 
 
