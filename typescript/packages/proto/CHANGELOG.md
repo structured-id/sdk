@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.38.0...typescript-proto-v0.39.0) (2026-12-22)
+
+
+### Features
+
+* **proto:** take the site admission reference and settings comparison ([#201](https://github.com/structured-id/sdk/issues/201)) ([48fd3d5](https://github.com/structured-id/sdk/commit/48fd3d5b32d65b95db97b6bced9c915ae39a18b3)), refs [#200](https://github.com/structured-id/sdk/issues/200)
+
 ## [0.38.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.37.0...typescript-proto-v0.38.0) (2026-12-22)
 
 
