@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.37.0...typescript-proto-v0.38.0) (2026-12-22)
+
+
+### Features
+
+* **proto:** take the federated source and login settings revision ([#198](https://github.com/structured-id/sdk/issues/198)) ([4947fbc](https://github.com/structured-id/sdk/commit/4947fbc783860866763123a294ba53f3c3871bb4)), refs [#197](https://github.com/structured-id/sdk/issues/197)
+
 ## [0.37.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.36.0...typescript-proto-v0.37.0) (2026-12-21)
 
 
