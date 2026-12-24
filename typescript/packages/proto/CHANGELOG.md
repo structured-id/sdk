@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.39.0...typescript-proto-v0.40.0) (2026-12-24)
+
+
+### Features
+
+* **proto:** take the claim freshness question ([#204](https://github.com/structured-id/sdk/issues/204)) ([032aee1](https://github.com/structured-id/sdk/commit/032aee1c6425e2430beff989723a1e27bcdbe98a)), refs [#203](https://github.com/structured-id/sdk/issues/203)
+
 ## [0.39.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.38.0...typescript-proto-v0.39.0) (2026-12-22)
 
 
