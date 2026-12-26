@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.40.0...typescript-proto-v0.41.0) (2026-12-26)
+
+
+### Features
+
+* **proto:** take the client secret and site admission update ([#209](https://github.com/structured-id/sdk/issues/209)) ([0192914](https://github.com/structured-id/sdk/commit/019291447d86a40a10ecd8e4a0cec6954e1e4188)), refs [#208](https://github.com/structured-id/sdk/issues/208)
+
 ## [0.40.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.39.0...typescript-proto-v0.40.0) (2026-12-24)
 
 
