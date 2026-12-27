@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.41.0...typescript-proto-v0.42.0) (2026-12-27)
+
+
+### Features
+
+* **proto:** take the issued registration invitations ([#212](https://github.com/structured-id/sdk/issues/212)) ([e56e9c6](https://github.com/structured-id/sdk/commit/e56e9c641094b84ca652607ece0395a906a48287)), refs [#211](https://github.com/structured-id/sdk/issues/211)
+
 ## [0.41.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.40.0...typescript-proto-v0.41.0) (2026-12-26)
 
 
