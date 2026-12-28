@@ -1,0 +1,6 @@
+# The lockfile serves this workspace's own builds and tests, on the latest
+# stable compiler, so it takes the latest releases. `rust-version` speaks to
+# the crates' consumers, who resolve with lockfiles of their own; left to it,
+# the lockfile would hold the issuer the tests build on outdated releases.
+[resolver]
+incompatible-rust-versions = "allow"
