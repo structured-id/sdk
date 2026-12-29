@@ -2,7 +2,11 @@
 // and which sign-in branches it may offer; the generated client offers that
 // read, and the context it answers survives the wire.
 import { describe, it, expect } from "vitest";
-import { GetSignInContextRequest, SignInContext } from "../src/generated/sid/v1/authn/auth.js";
+import {
+  GetSignInContextRequest,
+  SignInContext,
+  StepUpMethod,
+} from "../src/generated/sid/v1/authn/auth.js";
 import { AuthServiceClient } from "../src/generated/sid/v1/authn/auth.client.js";
 
 describe("sid.v1.authn.AuthService.GetSignInContext", () => {
@@ -28,13 +32,18 @@ describe("sid.v1.authn.AuthService.GetSignInContext", () => {
   });
 
   // The page completes a sign-in pending for its continuation with the
-  // methods and CSRF value the context offers: both survive the wire.
-  it("round-trips the pending sign-in's offer", () => {
+  // methods and CSRF value the context offers, or registers the factor it
+  // lists as enrollable: each survives the wire as its own list.
+  it.each([
+    { allowedMethods: [StepUpMethod.WEBAUTHN, StepUpMethod.TOTP], enrollableFactors: [] },
+    { allowedMethods: [], enrollableFactors: [StepUpMethod.WEBAUTHN] },
+  ])("round-trips the pending sign-in's offer %j", (step) => {
+    const offer = { ...step, browserCsrf: "csrf-token" };
     const context = SignInContext.create({
       issuer: "https://sid.example.com",
-      pendingSignIn: { allowedMethods: [2], browserCsrf: "csrf-token" },
+      pendingSignIn: offer,
     });
     const read = SignInContext.fromBinary(SignInContext.toBinary(context));
-    expect(read.pendingSignIn).toEqual({ allowedMethods: [2], browserCsrf: "csrf-token" });
+    expect(read.pendingSignIn).toEqual(offer);
   });
 });
