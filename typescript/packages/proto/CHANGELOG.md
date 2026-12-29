@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.43.0...typescript-proto-v0.44.0) (2026-12-29)
+
+
+### Features
+
+* **proto:** take the registration a pending sign-in owes ([#220](https://github.com/structured-id/sdk/issues/220)) ([dca603d](https://github.com/structured-id/sdk/commit/dca603d09be5fba420b1a14fe820f6b546992673)), refs [#219](https://github.com/structured-id/sdk/issues/219)
+
 ## [0.43.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.42.0...typescript-proto-v0.43.0) (2026-12-29)
 
 
