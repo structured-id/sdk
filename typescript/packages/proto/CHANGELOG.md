@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.42.0...typescript-proto-v0.43.0) (2026-12-29)
+
+
+### Features
+
+* **proto:** take who operates an application ([#217](https://github.com/structured-id/sdk/issues/217)) ([ecc99c3](https://github.com/structured-id/sdk/commit/ecc99c37ae9bd6f03fbd14c579b7c606ba9f9bfb)), refs [#216](https://github.com/structured-id/sdk/issues/216)
+
 ## [0.42.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.41.0...typescript-proto-v0.42.0) (2026-12-27)
 
 
