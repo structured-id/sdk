@@ -2,7 +2,11 @@
 // and which sign-in branches it may offer; the generated client offers that
 // read, and the context it answers survives the wire.
 import { describe, it, expect } from "vitest";
-import { GetSignInContextRequest, SignInContext } from "../src/generated/sid/v1/authn/auth.js";
+import {
+  GetSignInContextRequest,
+  SignInContext,
+  StepUpMethod,
+} from "../src/generated/sid/v1/authn/auth.js";
 import { AuthServiceClient } from "../src/generated/sid/v1/authn/auth.client.js";
 
 describe("sid.v1.authn.AuthService.GetSignInContext", () => {
@@ -31,8 +35,8 @@ describe("sid.v1.authn.AuthService.GetSignInContext", () => {
   // methods and CSRF value the context offers, or registers the factor it
   // lists as enrollable: each survives the wire as its own list.
   it.each([
-    { allowedMethods: [2], enrollableFactors: [] },
-    { allowedMethods: [], enrollableFactors: [1] },
+    { allowedMethods: [StepUpMethod.WEBAUTHN, StepUpMethod.TOTP], enrollableFactors: [] },
+    { allowedMethods: [], enrollableFactors: [StepUpMethod.WEBAUTHN] },
   ])("round-trips the pending sign-in's offer %j", (step) => {
     const offer = { ...step, browserCsrf: "csrf-token" };
     const context = SignInContext.create({
