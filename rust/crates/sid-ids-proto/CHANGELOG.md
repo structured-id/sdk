@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.12](https://github.com/structured-id/sdk/compare/rust-sid-ids-proto-v0.1.11...rust-sid-ids-proto-v0.1.12) - 2026-12-30
+
+### Added
+
+- *(ids)* add SiteId and AnomalyEventId ([#226](https://github.com/structured-id/sdk/pull/226))
+
 ## [0.1.11](https://github.com/structured-id/sdk/compare/rust-sid-ids-proto-v0.1.10...rust-sid-ids-proto-v0.1.11) - 2026-11-28
 
 ### Added
