@@ -8,12 +8,12 @@
 use sqlx::error::BoxDynError;
 
 use crate::{
-    AccessRequestId, ApplicationId, AuthorizationOperationId, BindingId, BrandingConfigId,
-    CedarPolicyId, CredentialId, DeviceAttestationId, DeviceId, DirectoryUserId, FlowActionId,
-    GroupId, InitialAccessTokenId, InviteId, IssuerId, MachineUserId, MagicLinkId, OrgId,
-    OtpSessionId, PasswordOperationId, PatId, PrincipalId, ProfileEmailId, ProfileId,
+    AccessRequestId, AnomalyEventId, ApplicationId, AuthorizationOperationId, BindingId,
+    BrandingConfigId, CedarPolicyId, CredentialId, DeviceAttestationId, DeviceId, DirectoryUserId,
+    FlowActionId, GroupId, InitialAccessTokenId, InviteId, IssuerId, MachineUserId, MagicLinkId,
+    OrgId, OtpSessionId, PasswordOperationId, PatId, PrincipalId, ProfileEmailId, ProfileId,
     ProfilePhoneId, ProjectId, ProvisioningConnectorId, ProvisioningCredentialId, ResetSessionId,
-    ResourceId, RoleAssignmentId, RoleId, SessionId, UpstreamProviderId,
+    ResourceId, RoleAssignmentId, RoleId, SessionId, SiteId, UpstreamProviderId,
 };
 
 macro_rules! sqlx_id {
@@ -124,3 +124,5 @@ sqlx_id!(FlowActionId);
 sqlx_id!(InviteId);
 sqlx_id!(UpstreamProviderId);
 sqlx_id!(DeviceAttestationId);
+sqlx_id!(SiteId);
+sqlx_id!(AnomalyEventId);

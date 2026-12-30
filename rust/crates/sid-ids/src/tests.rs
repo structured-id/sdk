@@ -7,13 +7,13 @@ use core::str::FromStr;
 use uuid::{Builder, Uuid, Variant, Version};
 
 use crate::{
-    AccessRequestId, ApplicationId, BindingId, BrandingConfigId, CedarPolicyId, CredentialId,
-    DeviceAttestationId, DeviceEnrollmentId, DeviceId, FlowActionId, GroupId, IdErrorCause, IdKind,
-    ImportedPasswordUpgradeId, InitialAccessTokenId, InviteId, IssuerId, MachineUserId,
-    MagicLinkId, OpaqueLoginId, OrgId, OtpSessionId, PasswordOperationId, PatId, PrincipalId,
-    ProfileEmailId, ProfileId, ProfilePhoneId, ProjectId, ProvisioningConnectorId,
+    AccessRequestId, AnomalyEventId, ApplicationId, BindingId, BrandingConfigId, CedarPolicyId,
+    CredentialId, DeviceAttestationId, DeviceEnrollmentId, DeviceId, FlowActionId, GroupId,
+    IdErrorCause, IdKind, ImportedPasswordUpgradeId, InitialAccessTokenId, InviteId, IssuerId,
+    MachineUserId, MagicLinkId, OpaqueLoginId, OrgId, OtpSessionId, PasswordOperationId, PatId,
+    PrincipalId, ProfileEmailId, ProfileId, ProfilePhoneId, ProjectId, ProvisioningConnectorId,
     ProvisioningCredentialId, ResetSessionId, ResourceId, RoleAssignmentId, RoleId, SessionId,
-    StepUpChallengeId, UpstreamProviderId,
+    SiteId, StepUpChallengeId, UpstreamProviderId,
 };
 
 /// A fixed, valid UUIDv7 (RFC 4122 variant, version 7), for deterministic tests.
@@ -338,6 +338,16 @@ fn error_kind_follows_the_type_that_validated() {
             IdKind::DeviceAttestation,
             "DeviceAttestationId",
             DeviceAttestationId::parse(V4).unwrap_err().kind(),
+        ),
+        (
+            IdKind::Site,
+            "SiteId",
+            SiteId::parse(V4).unwrap_err().kind(),
+        ),
+        (
+            IdKind::AnomalyEvent,
+            "AnomalyEventId",
+            AnomalyEventId::parse(V4).unwrap_err().kind(),
         ),
     ] {
         assert_eq!(refused, kind);

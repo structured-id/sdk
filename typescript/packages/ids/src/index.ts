@@ -15,6 +15,7 @@
 export { IdError, MissingIdError, type IdErrorReason, type IdKind } from "./errors";
 export {
   AccessRequestId,
+  AnomalyEventId,
   ApplicationId,
   AuthorizationOperationId,
   BindingId,
@@ -49,6 +50,7 @@ export {
   RoleAssignmentId,
   RoleId,
   SessionId,
+  SiteId,
   StepUpChallengeId,
   UpstreamProviderId,
   DeviceEnrollmentId,

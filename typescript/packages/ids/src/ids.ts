@@ -1316,6 +1316,74 @@ export class DeviceAttestationId extends Identifier {
 }
 
 /**
+ * An installation enrolled as a site of an organization: the same across the
+ * renewals, re-keys and recoveries of its enrollment, also beside other sites
+ * of the organization. Its participant certificate names the site by this
+ * value's text form.
+ */
+export class SiteId extends Identifier {
+  static readonly kind = "SiteId";
+  readonly kind = "SiteId";
+
+  private constructor(bytes: Uint8Array) {
+    super(bytes);
+  }
+
+  /** Accept 16 bytes as this identifier, or throw `IdError` saying why not. */
+  static fromBytes(bytes: Uint8Array): SiteId {
+    return new SiteId(validate(bytes, SiteId.kind));
+  }
+
+  /** Accept a textual UUID as this identifier, or throw `IdError`. */
+  static parse(text: string): SiteId {
+    return SiteId.fromBytes(parseText(text, SiteId.kind));
+  }
+
+  /** Validate a decoded wire message; throws `IdError`. */
+  static fromWire(message: wire.SiteId): SiteId {
+    return SiteId.fromBytes(message.value);
+  }
+
+  /** The wire message carrying this identifier's bytes. */
+  toWire(): wire.SiteId {
+    return { value: this.toBytes() };
+  }
+}
+
+/**
+ * One recorded reaction of an anomaly rule to a sign-in attempt: the
+ * reference the anomaly event log names it by.
+ */
+export class AnomalyEventId extends Identifier {
+  static readonly kind = "AnomalyEventId";
+  readonly kind = "AnomalyEventId";
+
+  private constructor(bytes: Uint8Array) {
+    super(bytes);
+  }
+
+  /** Accept 16 bytes as this identifier, or throw `IdError` saying why not. */
+  static fromBytes(bytes: Uint8Array): AnomalyEventId {
+    return new AnomalyEventId(validate(bytes, AnomalyEventId.kind));
+  }
+
+  /** Accept a textual UUID as this identifier, or throw `IdError`. */
+  static parse(text: string): AnomalyEventId {
+    return AnomalyEventId.fromBytes(parseText(text, AnomalyEventId.kind));
+  }
+
+  /** Validate a decoded wire message; throws `IdError`. */
+  static fromWire(message: wire.AnomalyEventId): AnomalyEventId {
+    return AnomalyEventId.fromBytes(message.value);
+  }
+
+  /** The wire message carrying this identifier's bytes. */
+  toWire(): wire.AnomalyEventId {
+    return { value: this.toBytes() };
+  }
+}
+
+/**
  * An identifier class: its kind and its checked wire conversion. `K` is the
  * kind's name, as for `Identifier`.
  */

@@ -490,3 +490,17 @@ define_id! {
     /// name. Not the key itself and not the device.
     DeviceAttestationId, IdKind::DeviceAttestation
 }
+
+define_id! {
+    /// An installation enrolled as a site of an organization: the same across
+    /// the renewals, re-keys and recoveries of its enrollment, also beside
+    /// other sites of the organization. Its participant certificate names the
+    /// site by this value's text form.
+    SiteId, IdKind::Site
+}
+
+define_id! {
+    /// One recorded reaction of an anomaly rule to a sign-in attempt: the
+    /// reference the anomaly event log names it by.
+    AnomalyEventId, IdKind::AnomalyEvent
+}

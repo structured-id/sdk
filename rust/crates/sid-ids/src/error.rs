@@ -85,6 +85,10 @@ pub enum IdKind {
     AuthorizationOperation,
     /// A user resource of the provisioning directory.
     DirectoryUser,
+    /// An installation enrolled as a site of an organization.
+    Site,
+    /// One recorded reaction of an anomaly rule.
+    AnomalyEvent,
 }
 
 impl IdKind {
@@ -129,6 +133,8 @@ impl IdKind {
             Self::DeviceAttestation => "DeviceAttestationId",
             Self::AuthorizationOperation => "AuthorizationOperationId",
             Self::DirectoryUser => "DirectoryUserId",
+            Self::Site => "SiteId",
+            Self::AnomalyEvent => "AnomalyEventId",
         }
     }
 }

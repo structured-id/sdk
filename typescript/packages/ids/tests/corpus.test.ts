@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { IMessageType, JsonValue } from "@protobuf-ts/runtime";
 import {
   AccessRequestId,
+  AnomalyEventId,
   ApplicationId,
   AuthorizationOperationId,
   BindingId,
@@ -43,6 +44,7 @@ import {
   RoleAssignmentId,
   RoleId,
   SessionId,
+  SiteId,
   StepUpChallengeId,
   UpstreamProviderId,
   DeviceEnrollmentId,
@@ -131,6 +133,8 @@ const kinds: Record<string, { type: IdType<unknown, Message>; message: IMessageT
   DeviceEnrollmentId: { type: DeviceEnrollmentId, message: wire.DeviceEnrollmentId },
   DeviceAttestationId: { type: DeviceAttestationId, message: wire.DeviceAttestationId },
   DirectoryUserId: { type: DirectoryUserId, message: wire.DirectoryUserId },
+  SiteId: { type: SiteId, message: wire.SiteId },
+  AnomalyEventId: { type: AnomalyEventId, message: wire.AnomalyEventId },
 };
 
 function fromHex(hex: string): Uint8Array {
