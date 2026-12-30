@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.46.1](https://github.com/structured-id/sdk/compare/typescript-proto-v0.46.0...typescript-proto-v0.46.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **proto:** require the ids release it re-exports ([#234](https://github.com/structured-id/sdk/issues/234)) ([747897c](https://github.com/structured-id/sdk/commit/747897c7ef2168a04f2bf395bbee0338aa98a42f)), refs [#233](https://github.com/structured-id/sdk/issues/233)
+
 ## [0.46.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.45.0...typescript-proto-v0.46.0) (2026-12-30)
 
 
