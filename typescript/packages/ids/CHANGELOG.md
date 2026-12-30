@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/structured-id/sdk/compare/typescript-ids-v0.12.1...typescript-ids-v0.13.0) (2026-12-30)
+
+
+### Features
+
+* **ids:** add SiteId and AnomalyEventId ([#226](https://github.com/structured-id/sdk/issues/226)) ([c7f2212](https://github.com/structured-id/sdk/commit/c7f221233efd28b55ed17b260702ae42205f46a0)), refs [#225](https://github.com/structured-id/sdk/issues/225)
+
 ## [0.12.1](https://github.com/structured-id/sdk/compare/typescript-ids-v0.12.0...typescript-ids-v0.12.1) (2026-12-10)
 
 
