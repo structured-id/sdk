@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.44.0...typescript-proto-v0.45.0) (2026-12-30)
+
+
+### Features
+
+* **proto:** take binary session addresses ([#223](https://github.com/structured-id/sdk/issues/223)) ([f522e93](https://github.com/structured-id/sdk/commit/f522e93003b61390055460706fa4cdd05307fed7)), refs [#222](https://github.com/structured-id/sdk/issues/222)
+
 ## [0.44.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.43.0...typescript-proto-v0.44.0) (2026-12-29)
 
 
