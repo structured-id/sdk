@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2](https://github.com/structured-id/sdk/compare/rust-sid-client-v0.4.1...rust-sid-client-v0.4.2) - 2026-12-30
+
+### Other
+
+- *(sid-client)* compare with the delivered generation ([#231](https://github.com/structured-id/sdk/pull/231))
+
 ## [0.4.1](https://github.com/structured-id/sdk/compare/rust-sid-client-v0.4.0...rust-sid-client-v0.4.1) - 2026-12-30
 
 ### Other
