@@ -15,6 +15,7 @@ describe("sequential release publication", () => {
       mkdirSync(join(work, "bin"));
       mkdirSync(join(work, "ci"));
       writeFileSync(join(work, "ci/check-publish-dependencies.mjs"), "");
+      writeFileSync(join(work, "ci/check-published-identifiers.mjs"), "");
       for (const pkg of ["ids", "proto"]) {
         mkdirSync(join(work, "packages", pkg), { recursive: true });
         writeFileSync(
