@@ -4,6 +4,7 @@ import {
   IpAddressError,
   ipAddressText,
   optionalIpAddress,
+  parseIpAddress,
   readIpAddress,
   toIpAddress,
 } from "../src/ip.js";
@@ -60,6 +61,55 @@ describe("an IP address", () => {
     ];
     for (const [groups, text] of cases) {
       expect(ipAddressText(readIpAddress(v6(...groups)))).toBe(text);
+    }
+  });
+
+  // The text a user types reads back to the octets, whichever way IPv6 is
+  // abbreviated; an IPv4-mapped address stays IPv6.
+  it("reads an address from its text", () => {
+    const cases: [string, { value: Uint8Array }][] = [
+      ["192.0.2.7", bytes(192, 0, 2, 7)],
+      [" 0.0.0.0 ", bytes(0, 0, 0, 0)],
+      ["::", v6(0, 0, 0, 0, 0, 0, 0, 0)],
+      ["::1", v6(0, 0, 0, 0, 0, 0, 0, 1)],
+      ["2001:DB8::7", v6(0x2001, 0xdb8, 0, 0, 0, 0, 0, 7)],
+      ["2001:0db8:0:0:1:0:0:1", v6(0x2001, 0xdb8, 0, 0, 1, 0, 0, 1)],
+      ["1:2:3:4:5:6:7::", v6(1, 2, 3, 4, 5, 6, 7, 0)],
+      ["::ffff:192.0.2.7", v6(0, 0, 0, 0, 0, 0xffff, 0xc000, 0x0207)],
+      ["1:2:3:4:5:6:192.0.2.7", v6(1, 2, 3, 4, 5, 6, 0xc000, 0x0207)],
+    ];
+    for (const [text, message] of cases) {
+      const address = parseIpAddress(text);
+      expect(address && toIpAddress(address), text).toEqual(message);
+    }
+  });
+
+  // Bug prevented: a filter that is not one address silently matching another
+  // (an octal or shortened IPv4) or every session.
+  it("reads no address from any other text", () => {
+    for (const text of [
+      "",
+      "192.0.2",
+      "192.0.2.256",
+      "192.0.2.07",
+      "0x7f.0.0.1",
+      "192.0.2.7:443",
+      "192.0.2.0/24",
+      ":",
+      ":::",
+      "1::2::3",
+      "1:2:3:4:5:6:7",
+      "1:2:3:4:5:6:7:8:9",
+      "1:2:3:4::5:6:7:8",
+      ":1:2:3:4:5:6:7",
+      "12345::",
+      "192.0.2.7::",
+      "::192.0.2.7:1",
+      "fe80::1%en0",
+      "[::1]",
+      "localhost",
+    ]) {
+      expect(parseIpAddress(text), text).toBeUndefined();
     }
   });
 
