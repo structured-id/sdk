@@ -96,3 +96,59 @@ function ipv6Text(octets: Uint8Array): string {
 export function ipAddressText(address: CheckedIpAddress): string {
   return address.family === "ipv4" ? dotted(address.octets) : ipv6Text(address.octets);
 }
+
+/**
+ * The 4 octets of a dotted IPv4 text, each in decimal without a leading zero
+ * (RFC 6943 section 3.1.1: other notations are read differently by different
+ * programs), or undefined.
+ */
+function ipv4Octets(text: string): number[] | undefined {
+  const parts = text.split(".");
+  if (parts.length !== 4) return undefined;
+  if (!parts.every((p) => /^(0|[1-9][0-9]{0,2})$/.test(p) && Number(p) <= 255)) return undefined;
+  return parts.map(Number);
+}
+
+/** The 16 octets of an IPv6 text (RFC 4291 section 2.2), or undefined. */
+function ipv6Octets(text: string): number[] | undefined {
+  const halves = text.split("::");
+  if (halves.length > 2) return undefined;
+  const octets = halves.map((half, i) => {
+    if (half === "") return [];
+    const groups = half.split(":");
+    const out: number[] = [];
+    for (const [j, group] of groups.entries()) {
+      if (group.includes(".")) {
+        // An IPv4 tail stands for the last two groups of the address.
+        const tail = ipv4Octets(group);
+        if (!tail || i !== halves.length - 1 || j !== groups.length - 1) return undefined;
+        out.push(...tail);
+      } else if (/^[0-9a-f]{1,4}$/i.test(group)) {
+        const value = parseInt(group, 16);
+        out.push(value >> 8, value & 0xff);
+      } else {
+        return undefined;
+      }
+    }
+    return out;
+  });
+  const [head, tail] = octets;
+  if (!head) return undefined;
+  if (halves.length === 1) return head.length === 16 ? head : undefined;
+  // `::` stands for at least one zero group.
+  if (!tail || head.length + tail.length > 14) return undefined;
+  return [...head, ...new Array<number>(16 - head.length - tail.length).fill(0), ...tail];
+}
+
+/**
+ * The host address `text` names, such as one typed into a filter, or
+ * undefined when it is not exactly one: a network, a port, an IPv6 zone or a
+ * host name is none. Surrounding spaces are ignored.
+ */
+export function parseIpAddress(text: string): CheckedIpAddress | undefined {
+  const trimmed = text.trim();
+  const four = ipv4Octets(trimmed);
+  if (four) return { family: "ipv4", octets: Uint8Array.from(four) };
+  const six = ipv6Octets(trimmed);
+  return six && { family: "ipv6", octets: Uint8Array.from(six) };
+}
