@@ -100,7 +100,10 @@ async fn a_refresh_stores_the_next_generation() {
     let store = Arc::new(MemoryFamilyStore::default());
     let session = session(store.clone());
     session.adopt(&delivered(&["a", "b"])).await.unwrap();
-    let issuer = Issuer::answering(vec![Ok(delivered(&["c", "d"]))]);
+    // Its expiry is read from the clock: the generation stored is compared
+    // with this one, not with another delivered a moment later.
+    let next = delivered(&["c", "d"]);
+    let issuer = Issuer::answering(vec![Ok(next.clone())]);
 
     let refreshed = session.refresh(&issuer).await.unwrap();
     assert!(
@@ -122,7 +125,7 @@ async fn a_refresh_stores_the_next_generation() {
         "https://sid.example.com/sid.v1.authn.AuthService/RefreshNativeSession"
     );
     let stored = store.load().await.unwrap().unwrap();
-    assert_eq!(stored, delivered(&["c", "d"]));
+    assert_eq!(stored, next);
     assert!(!stored.refresh_pending());
 }
 
