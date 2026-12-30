@@ -33,13 +33,13 @@ pub mod sid {
 }
 
 pub use sid::v1::ids::{
-    AccessRequestId, ApplicationId, AuthorizationOperationId, BindingId, BrandingConfigId,
-    CedarPolicyId, CredentialId, DeviceAttestationId, DeviceEnrollmentId, DeviceId,
-    DirectoryUserId, FlowActionId, GroupId, ImportedPasswordUpgradeId, InitialAccessTokenId,
-    InviteId, IssuerId, MachineUserId, MagicLinkId, OpaqueLoginId, OrgId, OtpSessionId,
-    PasswordOperationId, PatId, PrincipalId, ProfileEmailId, ProfileId, ProfilePhoneId, ProjectId,
-    ProvisioningConnectorId, ProvisioningCredentialId, ResetSessionId, ResourceId,
-    RoleAssignmentId, RoleId, SessionId, StepUpChallengeId, UpstreamProviderId,
+    AccessRequestId, AnomalyEventId, ApplicationId, AuthorizationOperationId, BindingId,
+    BrandingConfigId, CedarPolicyId, CredentialId, DeviceAttestationId, DeviceEnrollmentId,
+    DeviceId, DirectoryUserId, FlowActionId, GroupId, ImportedPasswordUpgradeId,
+    InitialAccessTokenId, InviteId, IssuerId, MachineUserId, MagicLinkId, OpaqueLoginId, OrgId,
+    OtpSessionId, PasswordOperationId, PatId, PrincipalId, ProfileEmailId, ProfileId,
+    ProfilePhoneId, ProjectId, ProvisioningConnectorId, ProvisioningCredentialId, ResetSessionId,
+    ResourceId, RoleAssignmentId, RoleId, SessionId, SiteId, StepUpChallengeId, UpstreamProviderId,
 };
 
 /// The include-relative path of the identifier proto file.
@@ -173,6 +173,8 @@ wire_id!(InviteId, sid_ids::InviteId);
 wire_id!(UpstreamProviderId, sid_ids::UpstreamProviderId);
 wire_id!(DeviceEnrollmentId, sid_ids::DeviceEnrollmentId);
 wire_id!(DeviceAttestationId, sid_ids::DeviceAttestationId);
+wire_id!(SiteId, sid_ids::SiteId);
+wire_id!(AnomalyEventId, sid_ids::AnomalyEventId);
 
 /// The README's examples run as doctests, so they stay true.
 #[doc = include_str!("../README.md")]

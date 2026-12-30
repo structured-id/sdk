@@ -1,6 +1,7 @@
 /** The identifier kinds this package delivers: one per `sid.v1.ids` message. */
 export type IdKind =
   | "AccessRequestId"
+  | "AnomalyEventId"
   | "ApplicationId"
   | "AuthorizationOperationId"
   | "DirectoryUserId"
@@ -36,6 +37,7 @@ export type IdKind =
   | "RoleAssignmentId"
   | "RoleId"
   | "SessionId"
+  | "SiteId"
   | "StepUpChallengeId"
   | "UpstreamProviderId";
 

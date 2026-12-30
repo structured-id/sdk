@@ -2,6 +2,7 @@
 // accepted, its login settings wait for comparison with it, and only an
 // explicit confirmation ends the wait.
 import { describe, it, expect } from "vitest";
+import { required, SiteId } from "@structured-id/ids";
 import {
   HoldSiteCertificateRequest,
   SiteAdmissionReference,
@@ -13,6 +14,7 @@ import {
 } from "../src/generated/sid/v1/admin/settings.js";
 
 const org = { value: new Uint8Array(16).fill(7) };
+const site = SiteId.parse("0192f3a4-7c1e-7b2a-9d4e-3f5a6b7c8d01");
 const ROOT = "https://login.sid.example.com/i/0123456789abcdef";
 const SECOND = "https://login.sid.example.com/i/fedcba9876543210";
 
@@ -22,7 +24,7 @@ describe("sid.v1 site recovery", () => {
   it("round-trips a reference with a statement and a confirmed absence", () => {
     const reference = SiteAdmissionReference.create({
       organization: org,
-      site: "0192f3a4-7c1e-7b2a-9d4e-3f5a6b7c8d01",
+      site: site.toWire(),
       entries: [
         {
           mount: ROOT,
@@ -39,6 +41,7 @@ describe("sid.v1 site recovery", () => {
       HoldSiteCertificateRequest.toBinary(request),
     );
     expect(read.admissionReference?.organization).toEqual(org);
+    expect(required(SiteId, read.admissionReference?.site).toString()).toBe(site.toString());
     expect(read.admissionReference?.entries[0]?.accepted).toEqual({
       oneofKind: "statement",
       statement: new Uint8Array([1, 2, 3]),

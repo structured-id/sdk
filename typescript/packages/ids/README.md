@@ -6,8 +6,8 @@ StructuredID identifiers for TypeScript: one class per identifier kind
 `MachineUserId`, `MagicLinkId`, `OpaqueLoginId`, `OtpSessionId`,
 `PasswordOperationId`, `PrincipalId`, `ProfileEmailId`, `ProfileId`,
 `ProfilePhoneId`, `ProvisioningConnectorId`, `ProvisioningCredentialId`,
-`ResetSessionId`, `ResourceId`, `SessionId`, `StepUpChallengeId`), the
-`sid.v1.ids` wire messages and checked conversions between them.
+`ResetSessionId`, `ResourceId`, `SessionId`, `StepUpChallengeId`, `SiteId`,
+`AnomalyEventId` and the others the package exports), the `sid.v1.ids` wire messages and checked conversions between them.
 
 Each identifier is exactly 16 bytes of an RFC 9562 UUIDv7 in network byte
 order. A value of one of these classes is always valid: it is built only
