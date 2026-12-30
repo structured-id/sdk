@@ -39,6 +39,9 @@ publish_releases() {
     yarn test
     yarn workspace "$name" pack --out "$RUNNER_TEMP/package.tgz"
     node ci/check-publish-dependencies.mjs "$RUNNER_TEMP/package.tgz"
+    if [[ "$package" == proto ]]; then
+      node ci/check-published-identifiers.mjs "$RUNNER_TEMP/package.tgz"
+    fi
     npm publish "$RUNNER_TEMP/package.tgz" --access public --provenance
   done
 }
