@@ -1,8 +1,8 @@
 # Rust packages of rust/: release-plz keeps a release PR with the next
-# versions and changelogs from conventional commits touching each crate;
-# merging it tags `rust-<crate>-v<version>`, creates the GitHub releases and
-# publishes those crates to crates.io. It never touches the TypeScript
-# packages.
+# versions and changelogs from conventional commits touching each crate or a
+# schema file it packages from the proto submodule; merging it tags
+# `rust-<crate>-v<version>`, creates the GitHub releases and publishes those
+# crates to crates.io. It never touches the TypeScript packages.
 name: Release (Rust)
 
 on:
@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - rust/**
+      - proto
       - .github/workflows/release-rust.yml
 
 permissions:
@@ -45,19 +46,28 @@ jobs:
       - name: Toolchain (rust-toolchain.toml)
         working-directory: rust
         run: rustup show
-      - name: Release PR
-        id: release-pr
-        uses: release-plz/action@v0.5
+      # The crates package schema files of the proto submodule through links.
+      # This build of release-plz releases a crate when such a file changes.
+      - uses: structured-world/ci-images/release-plz@main
+      - uses: taiki-e/install-action@v2
         with:
-          command: release-pr
-          manifest_path: rust/Cargo.toml
-          config: rust/release-plz.toml
+          tool: cargo-semver-checks
+      - uses: release-plz/git-config@v0.1
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+      - name: Release PR
+        id: release-pr
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          result=$(release-plz release-pr --git-token "$GITHUB_TOKEN" \
+            --manifest-path rust/Cargo.toml --config rust/release-plz.toml -o json)
+          echo "$result"
+          jq -r '"prs_created=\(.prs | length > 0)", "pr=\(.prs[0] // {} | tojson)"' <<<"$result" >>"$GITHUB_OUTPUT"
       # The release PR names each crate it releases with its next version:
       # the crates are versioned independently, and release-plz's template
       # has a version only when every released crate shares one. The title is
-      # set from the PR's entries in the action's output, in their order.
+      # set from the PR's entries in release-plz's output, in their order.
       - name: Name the release PR by its crates and versions
         if: steps.release-pr.outputs.prs_created == 'true'
         env:
@@ -70,10 +80,8 @@ jobs:
             gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --title "chore(rust): release $crates"
           fi
       - name: Release
-        uses: release-plz/action@v0.5
-        with:
-          command: release
-          manifest_path: rust/Cargo.toml
-          config: rust/release-plz.toml
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          release-plz release --git-token "$GITHUB_TOKEN" \
+            --manifest-path rust/Cargo.toml --config rust/release-plz.toml
