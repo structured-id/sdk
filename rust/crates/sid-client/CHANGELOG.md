@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0](https://github.com/structured-id/sdk/compare/rust-sid-client-v0.4.2...rust-sid-client-v0.5.0) - 2027-01-01
+
+### Added
+
+- *(proto)* take email providers and app pages ([#241](https://github.com/structured-id/sdk/pull/241))
+
 ## [0.4.2](https://github.com/structured-id/sdk/compare/rust-sid-client-v0.4.1...rust-sid-client-v0.4.2) - 2026-12-30
 
 ### Other
