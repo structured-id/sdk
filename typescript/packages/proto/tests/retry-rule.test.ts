@@ -3,6 +3,7 @@
 // and the operation period service is generated with it.
 import { describe, it, expect } from "vitest";
 import { ProjectService } from "../src/generated/sid/v1/projects/projects.js";
+import { RealmService } from "../src/generated/sid/v1/admin/settings.js";
 import { OperationService } from "../src/generated/sid/v1/common/operation.js";
 import { OperationServiceClient } from "../src/generated/sid/v1/common/operation.client.js";
 
@@ -19,6 +20,12 @@ function rule(service: { methods: readonly { name: string; options: object }[] }
 describe("retry rule option", () => {
   it("marks a keyed method", () => {
     expect(rule(ProjectService, "CreateProject")).toEqual({ keyed: true });
+  });
+
+  // A test message really leaves the installation, so a caller that lost the
+  // answer repeats the same command instead of sending a second one.
+  it("marks the test message as a keyed command", () => {
+    expect(rule(RealmService, "SendTestEmail")).toEqual({ keyed: true });
   });
 
   it("states a ceremony method's own rule", () => {
