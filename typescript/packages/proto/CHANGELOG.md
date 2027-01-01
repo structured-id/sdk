@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.46.1...typescript-proto-v0.47.0) (2027-01-01)
+
+
+### Features
+
+* **proto:** take email providers and app pages ([#241](https://github.com/structured-id/sdk/issues/241)) ([794ca09](https://github.com/structured-id/sdk/commit/794ca099dff2a1d2d322a7e5feec3f00bf66fec3))
+
 ## [0.46.1](https://github.com/structured-id/sdk/compare/typescript-proto-v0.46.0...typescript-proto-v0.46.1) (2026-12-30)
 
 
