@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.48.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.47.0...typescript-proto-v0.48.0) (2027-01-02)
+
+
+### Features
+
+* **proto:** support addressed invitations ([20eb4b0](https://github.com/structured-id/sdk/commit/20eb4b076bb15339d4b632aacd09e8a30f9324d3))
+
 ## [0.47.0](https://github.com/structured-id/sdk/compare/typescript-proto-v0.46.1...typescript-proto-v0.47.0) (2027-01-01)
 
 
