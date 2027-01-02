@@ -35,6 +35,11 @@ Releases are automated from conventional commits: Rust packages through
 release-plz (tags `rust-<crate>-v<version>`), TypeScript packages through
 release-please (tags `typescript-<package>-v<version>`).
 
+## Funding
+
+[Donate to Structured World](https://sw.foundation/donate?repo=structured-id%2Fsdk)
+to support open source development.
+
 ## License
 
 Apache License, version 2.0. See [LICENSE](LICENSE) and each package's NOTICE.
